@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swade Ahlade | Fine Dining & Online Ordering in Suri</title>
+    <meta name="description" content="Experience authentic food at Swade Ahlade, Hotel Aditya, Suri. Order Chicken Biryani, Paneer Butter Masala directly on WhatsApp.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #f39c12; 
+            --bg-dark: #0f0f0f;       
+            --card-bg: #1a1a1a;       
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-white); line-height: 1.6; scroll-behavior: smooth; }
+
+        /* Navigation */
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 5%; background: rgba(26, 26, 26, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #333; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); text-transform: uppercase; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { color: var(--text-white); text-decoration: none; font-size: 1rem; font-weight: 400; transition: color 0.3s ease; }
+        .nav-links a:hover { color: var(--primary-color); }
+        .cart-icon-btn { background-color: var(--primary-color); color: #000000; border: none; padding: 10px 20px; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: transform 0.2s ease; }
+        .cart-icon-btn:hover { transform: scale(1.05); }
+
+        /* Hero */
+        .hero { height: 85vh; background-color: #111; background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; }
+        .hero h1 { font-size: 4rem; margin-bottom: 1rem; color: var(--primary-color); text-shadow: 2px 2px 10px rgba(0,0,0,0.8); }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 2.5rem; color: #dddddd; }
+        .order-now-btn { background-color: var(--primary-color); color: #000; text-decoration: none; padding: 15px 40px; border-radius: 50px; font-weight: 700; font-size: 1.1rem; transition: background-color 0.3s ease; }
+        .order-now-btn:hover { background-color: #e67e22; }
+
+        /* Menu */
+        .section-padding { padding: 80px 5%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; color: var(--primary-color); text-transform: uppercase; letter-spacing: 1px; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .menu-card { background-color: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid #333; transition: transform 0.4s ease, border-color 0.4s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .menu-card:hover { transform: translateY(-10px); border-color: var(--primary-color); }
+        .dish-img { width: 100%; height: 250px; object-fit: cover; background-color: #2a2a2a; }
+        .dish-content { padding: 25px; }
+        .dish-content h3 { margin-bottom: 10px; font-size: 1.4rem; color: #ffffff; }
+        .dish-content p { color: var(--text-gray); font-size: 0.95rem; margin-bottom: 20px; height: 50px; overflow: hidden; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 15px; border-top: 1px solid #333; }
+        .price { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+        .add-btn { background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); padding: 8px 20px; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 1rem; transition: all 0.3s ease; }
+        .add-btn:hover { background-color: var(--primary-color); color: #000; }
+
+        /* Cart Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); z-index: 2000; backdrop-filter: blur(5px); }
+        .modal-content { background-color: var(--card-bg); max-width: 500px; margin: 10% auto; padding: 30px; border-radius: 15px; border: 1px solid var(--primary-color); position: relative; box-shadow: 0 0 30px rgba(243, 156, 18, 0.2); }
+        .close-modal { position: absolute; right: 25px; top: 20px; font-size: 2rem; cursor: pointer; color: var(--text-gray); transition: color 0.3s ease; }
+        .close-modal:hover { color: #ff4757; }
+        
+        /* Cart Item layout with Remove Button */
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #333; font-size: 1.1rem; }
+        .cart-item-info { flex-grow: 1; display: flex; justify-content: space-between; padding-right: 15px; }
+        .remove-btn { background-color: #ff4757; color: #fff; border: none; padding: 5px 12px; border-radius: 5px; font-weight: bold; cursor: pointer; transition: background 0.3s ease; }
+        .remove-btn:hover { background-color: #ff6b81; }
+
+        .total-section { margin-top: 25px; font-size: 1.5rem; font-weight: 700; text-align: right; color: #ffffff; }
+        .total-price-text { color: var(--primary-color); }
+        .checkout-btn { width: 100%; background-color: #25D366; color: #ffffff; border: none; padding: 15px; border-radius: 10px; font-weight: 700; font-size: 1.2rem; margin-top: 25px; cursor: pointer; transition: background-color 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .checkout-btn:hover { background-color: #128C7E; }
+
+        /* Modern Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary-color);
+            color: #000;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 3000;
+            left: 50%;
+            bottom: 30px;
+            font-weight: 600;
+            transform: translateX(-50%);
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        /* Footer */
+        footer { background-color: #050505; padding: 60px 5%; text-align: center; border-top: 1px solid #333; }
+        footer h3 { color: var(--primary-color); font-size: 1.8rem; margin-bottom: 15px; }
+        footer p { color: #aaaaaa; margin-bottom: 8px; font-size: 1rem; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .nav-links a { display: none; }
+            .modal-content { width: 90%; margin: 20% auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Swade Ahlade</div>
+        <div class="nav-links">
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact</a>
+            <button class="cart-icon-btn" onclick="toggleCart()">
+                🛒 Cart <span id="cart-count" style="background: #000; color: #fff; padding: 2px 8px; border-radius: 50%; font-size: 0.9rem;">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Taste of Excellence</h1>
+        <p>Suri's most loved restaurant is now online. Premium food delivered directly to your doorstep.</p>
+        <a href="#menu" class="order-now-btn">Order Now</a>
+    </header>
+
+    <section id="menu" class="section-padding">
+        <h2 class="section-title">Our Signature Dishes</h2>
+        
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1633940521590-1702f7ffbc4c?auto=format&fit=crop&w=600&q=80" alt="Chicken Dum Biryani" class="dish-img">
+                <div class="dish-content">
+                    <h3>Chicken Dum Biryani</h3>
+                    <p>Authentic Kolkata style dum biryani served with potato and egg.</p>
+                    <div class="price-row">
+                        <span class="price">₹320</span>
+                        <button class="add-btn" onclick="addToCart('Chicken Dum Biryani', 320)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80" alt="Paneer Butter Masala" class="dish-img">
+                <div class="dish-content">
+                    <h3>Paneer Butter Masala</h3>
+                    <p>Rich, creamy and slightly sweet gravy with soft paneer cubes.</p>
+                    <div class="price-row">
+                        <span class="price">₹280</span>
+                        <button class="add-btn" onclick="addToCart('Paneer Butter Masala', 280)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80" alt="Hakka Noodles" class="dish-img">
+                <div class="dish-content">
+                    <h3>Hakka Noodles</h3>
+                    <p>Stir-fried noodles with fresh veggies and Chinese sauces.</p>
+                    <div class="price-row">
+                        <span class="price">₹180</span>
+                        <button class="add-btn" onclick="addToCart('Hakka Noodles', 180)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1524114664604-cd8133cd67ad?auto=format&fit=crop&w=600&q=80" alt="Chicken Lollipop" class="dish-img">
+                <div class="dish-content">
+                    <h3>Chicken Lollipop (6 Pcs)</h3>
+                    <p>Crispy fried chicken wings tossed in spicy schezwan sauce.</p>
+                    <div class="price-row">
+                        <span class="price">₹220</span>
+                        <button class="add-btn" onclick="addToCart('Chicken Lollipop', 220)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1603894544336-3b7a1c43d11e?auto=format&fit=crop&w=600&q=80" alt="Mutton Rogan Josh" class="dish-img">
+                <div class="dish-content">
+                    <h3>Mutton Rogan Josh</h3>
+                    <p>Tender mutton slow-cooked in traditional aromatic spices.</p>
+                    <div class="price-row">
+                        <span class="price">₹450</span>
+                        <button class="add-btn" onclick="addToCart('Mutton Rogan Josh', 450)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleCart()">&times;</span>
+            <h2 style="color: var(--primary-color); border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px;">Your Order Basket</h2>
+            
+            <div id="cart-items-list"></div>
+            
+            <div class="total-section">
+                Total Bill: <span class="total-price-text">₹<span id="total-price">0</span></span>
+            </div>
+            
+            <button class="checkout-btn" onclick="sendWhatsAppOrder()">
+                Order via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div id="toast">Item added to cart!</div>
+
+    <footer id="contact">
+        <h3>SWADE AHLADE</h3>
+        <p>Netaji Subhas Road, Anandapur, near Jail Gate</p>
+        <p>Suri, West Bengal 731101 (Located in: Hotel Aditya)</p>
+        <p style="color: var(--primary-color); font-weight: bold; margin-top: 10px; font-size: 1.2rem;">Call: 098832 40830</p>
+        <div style="margin-top: 30px; font-size: 0.85rem; color: #444;">
+            &copy; 2026 Crafted specifically for Swade Ahlade. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        const restaurantPhone = "919883240830"; 
+
+        function showToast(message) {
+            let toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        function addToCart(itemName, itemPrice) {
+            cart.push({ name: itemName, price: itemPrice });
+            updateCartUI();
+            showToast("✅ " + itemName + " added!");
+        }
+
+        // Cart se item hatane ka function
+        function removeFromCart(index) {
+            let removedItemName = cart[index].name;
+            cart.splice(index, 1); 
+            updateCartUI();
+            showToast("🗑️ " + removedItemName + " removed!"); 
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const listContainer = document.getElementById('cart-items-list');
+            listContainer.innerHTML = ""; 
+            
+            let totalAmount = 0;
+
+            cart.forEach((item, index) => {
+                totalAmount += item.price;
+                listContainer.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <span>${index + 1}. ${item.name}</span>
+                            <span>₹${item.price}</span>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">X</button>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('total-price').innerText = totalAmount;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) {
+                showToast("⚠️ Your cart is empty!");
+                return;
+            }
+
+            let messageText = "*New Order from Website*\n";
+            messageText += "---------------------------------------\n";
+            
+            cart.forEach((item, index) => {
+                messageText += `${index + 1}. ${item.name} - ₹${item.price}\n`;
+            });
+            
+            messageText += "---------------------------------------\n";
+            messageText += `*Total Bill: ₹${document.getElementById('total-price').innerText}*\n\n`;
+            messageText += "Please confirm my order and share delivery details.";
+
+            let encodedMessage = encodeURIComponent(messageText);
+            let whatsappURL = `https://api.whatsapp.com/send?phone=${restaurantPhone}&text=${encodedMessage}`;
+            window.location.href = whatsappURL;
+        }
+    </script>
+</body>
+</html>
